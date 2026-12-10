@@ -17,8 +17,9 @@ jobs:
           node-version: 22
       - name: 検査の自己点検
         run: python3 -I tests/check.py --selftest
-      - name: C1〜C5
-        run: python3 -I tests/check.py --online
+      # C5（リンク）は手元で回す。researchmap が GitHub の実行環境からの取得に 403 を返すため
+      - name: C1〜C4
+        run: python3 -I tests/check.py
       - name: C6 描画
         run: node tests/render.mjs shots
       - uses: actions/upload-artifact@v4
