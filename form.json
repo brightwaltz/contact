@@ -1,0 +1,13 @@
+{
+  "note": "問い合わせフォームの控え。public_id と entry_type はフォームを作った後に入れる。choices はフォームの「お問い合わせの種別」の選択肢と一字一句同じにする。",
+  "public_id": "1FAIpQLSdMgneVhT1UQMINgUieCYuF5scrfE1nnVYIqBZYEbl3j98J_g",
+  "entry_type": "1786638178",
+  "choices": [
+    "サンゴ研究シンポジウム",
+    "共同研究・講演のご依頼",
+    "取材",
+    "研究室への進学・卒業研究のご相談",
+    "研究室のアプリ・教材について",
+    "その他"
+  ]
+}

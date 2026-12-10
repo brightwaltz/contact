@@ -1,0 +1,232 @@
+/* VOICE  大学の窓口の案内板。落ち着いて、迷わせない
+   IDEA   建物の入口の「窓口案内」：用件ごとの窓口が並び、選ぶとその窓口の説明に着く
+   PICTURE 最初の画面の紺の帯に、6 つの窓口の一覧（それ自体が道具）
+   COLOUR 研究室のサイトと同じ：最初の画面だけ玉川ネイビー、本文は明るい地、色はボタンだけ
+   TYPE   Geist＋Noto Sans JP（研究室のサイトと同じ）
+   LAYOUT PC は一覧が 2 列、各窓口は見出し・説明・ボタンの 3 列。600px 未満は 1 列に積む */
+
+:root {
+  --navy: #0B2C5C;
+  --on-navy: #F2F5FA;
+  --on-navy-2: rgba(242, 245, 250, 0.80);
+  --navy-line: rgba(242, 245, 250, 0.24);
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --ink: #15213A;
+  --ink-2: rgba(21, 33, 58, 0.74);
+  --line: rgba(21, 33, 58, 0.14);
+  --btn: #0B2C5C;
+  --on-btn: #FFFFFF;
+  --focus: #0B2C5C;
+  --target: rgba(11, 44, 92, 0.06);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #061838;
+    --surface: rgba(242, 245, 250, 0.04);
+    --ink: #F2F5FA;
+    --ink-2: rgba(242, 245, 250, 0.76);
+    --line: rgba(242, 245, 250, 0.16);
+    --btn: #F2F5FA;
+    --on-btn: #0B2C5C;
+    --focus: #F2F5FA;
+    --target: rgba(242, 245, 250, 0.06);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #061838;
+  --surface: rgba(242, 245, 250, 0.04);
+  --ink: #F2F5FA;
+  --ink-2: rgba(242, 245, 250, 0.76);
+  --line: rgba(242, 245, 250, 0.16);
+  --btn: #F2F5FA;
+  --on-btn: #0B2C5C;
+  --focus: #F2F5FA;
+  --target: rgba(242, 245, 250, 0.06);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+
+* { box-sizing: border-box; min-width: 0; }
+
+html { scroll-padding-top: 24px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.8 "Geist", "Noto Sans JP", system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: inherit; }
+
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-inline: max(5vw, 16px);
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 最初の画面：紺の帯と窓口の一覧 */
+.top {
+  background: var(--navy);
+  color: var(--on-navy);
+  padding-block: clamp(32px, 5vw, 64px) clamp(28px, 4vw, 48px);
+  --focus: var(--on-navy);
+}
+
+.org { margin: 0; font-size: 15px; line-height: 1.6; color: var(--on-navy-2); }
+
+.org a { text-decoration: none; }
+
+.org a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+h1 {
+  margin: 20px 0 8px;
+  font-size: clamp(34px, 4.4vw, 46px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.lead { margin: 0 0 28px; max-width: 40em; color: var(--on-navy-2); }
+
+.dir {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  border-bottom: 1px solid var(--navy-line);
+}
+
+.dir li { border-top: 1px solid var(--navy-line); }
+
+.dir a {
+  display: grid;
+  gap: 2px;
+  min-height: 72px;
+  padding: 14px 12px 14px 0;
+  text-decoration: none;
+  align-content: center;
+}
+
+.dir strong { font-size: 18px; font-weight: 600; line-height: 1.5; }
+
+.dir span { font-size: 15px; line-height: 1.5; color: var(--on-navy-2); }
+
+.dir a:hover strong { text-decoration: underline; text-underline-offset: 5px; }
+
+.en-link { margin: 18px 0 0; font-size: 15px; }
+
+.en-link a { color: var(--on-navy-2); text-underline-offset: 4px; }
+
+/* 各窓口 */
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 15em) minmax(0, 1fr) auto;
+  gap: 8px 40px;
+  align-items: start;
+  padding-block: 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.desk:target { background: var(--target); box-shadow: 0 0 0 100vmax var(--target); clip-path: inset(0 -100vmax); }
+
+.desk h2 { margin: 0; font-size: 22px; line-height: 1.5; font-weight: 600; }
+
+.desk__body p { margin: 0; max-width: 36em; }
+
+.desk h3 { margin: 16px 0 4px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
+
+.desk ul { margin: 0; padding-left: 1.2em; }
+
+.desk li { padding-left: 0.2em; }
+
+.desk li::marker { color: var(--ink-2); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: 6px;
+  background: var(--btn);
+  color: var(--on-btn);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:hover { background: color-mix(in srgb, var(--btn) 86%, var(--bg)); }
+
+/* お返事・個人情報・フォーム */
+.notes {
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+  margin-top: 48px;
+}
+
+.notes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding-block: 36px;
+}
+
+.notes h2 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+
+.notes p { margin: 0; font-size: 16px; color: var(--ink-2); }
+
+.desk--en { margin-top: 24px; border-bottom: 0; }
+
+.foot { border-top: 1px solid var(--line); padding-block: 28px 40px; font-size: 16px; color: var(--ink-2); }
+
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+.foot p { margin: 0; }
+
+.foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+.foot a { text-underline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .desk { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .desk .btn { justify-self: start; margin-top: 8px; }
+  .notes__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+@media (max-width: 600px) {
+  .dir { grid-template-columns: minmax(0, 1fr); }
+  .desk { padding-block: 28px; }
+  .desk .btn { justify-self: stretch; }
+}
+
+@media print {
+  .top { background: none; color: #000; }
+  .btn { border: 1px solid #000; background: none; color: #000; }
+}
