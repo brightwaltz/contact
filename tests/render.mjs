@@ -1,4 +1,5 @@
 // C6 PC・スマホ・暗い表示で崩れないかを、ヘッドレス Chrome（DevTools Protocol）で確かめて撮る。
+// C7 OS の暗い設定でも地と文字が明るい表示のまま（2026-12-15 先生の承認「推奨通り」。先生の Mac は暗い設定）。
 //   node tests/render.mjs [出力フォルダ]
 // 確かめること：横にはみ出す要素がない／見える文字が 13px 以上／本文（p・li）が 16px 以上／
 // ボタンの高さが 44px 以上／main のボタンが 7 個（種別 6＋英語 1）。依存するパッケージはない。
@@ -18,6 +19,7 @@ const CASES = [
   { name: "pc-light", w: 1440, h: 900, mobile: false, scheme: "light" },
   { name: "pane-700", w: 700, h: 900, mobile: false, scheme: "light" },
   { name: "phone-light", w: 390, h: 844, mobile: true, scheme: "light" },
+  { name: "pc-dark", w: 1440, h: 900, mobile: false, scheme: "dark" },
   { name: "phone-dark", w: 390, h: 844, mobile: true, scheme: "dark" },
   { name: "phone-360", w: 360, h: 740, mobile: true, scheme: "light" },
 ];
@@ -44,6 +46,7 @@ const PROBE = `(async () => {
   }
   return JSON.stringify({ iw, over: over.slice(0, 8), small, body, btn,
     buttons: document.querySelectorAll('main a.btn').length,
+    bg: getComputedStyle(document.body).backgroundColor, ink: getComputedStyle(document.body).color,
     height: document.documentElement.scrollHeight });
 })()`;
 
@@ -99,6 +102,7 @@ async function main() {
       ...r.body.map((x) => `本文 16px 未満: ${x}`),
       ...r.btn.map((x) => `ボタン 44px 未満: ${x}`),
       ...(r.buttons === 7 ? [] : [`main のボタンが ${r.buttons} 個（7 個のはず）`]),
+      ...(r.bg === "rgb(243, 245, 248)" && r.ink === "rgb(21, 33, 58)" ? [] : [`C7 明るい表示でない: 地 ${r.bg}・文字 ${r.ink}`]),
     ];
     console.log(`${bad.length ? "NG" : "ok"} C6 ${c.name}  ${join(OUT, c.name + ".png")}`);
     for (const b of bad) console.log("    " + b);

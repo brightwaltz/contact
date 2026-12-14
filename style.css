@@ -1,7 +1,7 @@
 /* VOICE  大学の窓口の案内板。落ち着いて、迷わせない
    IDEA   建物の入口の「窓口案内」：用件ごとの窓口が並び、選ぶとその窓口の説明に着く
    PICTURE 最初の画面の紺の帯に、6 つの窓口の一覧（それ自体が道具）
-   COLOUR 研究室のサイトと同じ：最初の画面だけ玉川ネイビー、本文は明るい地、色はボタンだけ
+   COLOUR 研究室のサイトと同じ：最初の画面だけ玉川ネイビー、本文は明るい地、色はボタンだけ。暗い表示は持たない
    TYPE   Geist＋Noto Sans JP（研究室のサイトと同じ）
    LAYOUT PC は一覧が 2 列、各窓口は見出し・説明・ボタンの 3 列。600px 未満は 1 列に積む */
 
@@ -19,37 +19,9 @@
   --on-btn: #FFFFFF;
   --focus: #0B2C5C;
   --target: rgba(11, 44, 92, 0.06);
-  color-scheme: light dark;
+  color-scheme: light;   /* OS の暗い設定でも明るいまま（2026-12-15 先生の承認） */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #061838;
-    --surface: rgba(242, 245, 250, 0.04);
-    --ink: #F2F5FA;
-    --ink-2: rgba(242, 245, 250, 0.76);
-    --line: rgba(242, 245, 250, 0.16);
-    --btn: #F2F5FA;
-    --on-btn: #0B2C5C;
-    --focus: #F2F5FA;
-    --target: rgba(242, 245, 250, 0.06);
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #061838;
-  --surface: rgba(242, 245, 250, 0.04);
-  --ink: #F2F5FA;
-  --ink-2: rgba(242, 245, 250, 0.76);
-  --line: rgba(242, 245, 250, 0.16);
-  --btn: #F2F5FA;
-  --on-btn: #0B2C5C;
-  --focus: #F2F5FA;
-  --target: rgba(242, 245, 250, 0.06);
-}
-
-:root[data-theme="light"] { color-scheme: light; }
 
 * { box-sizing: border-box; min-width: 0; }
 
